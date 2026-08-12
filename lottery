@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSC DIGITAL CYBER CAFE - Lucky Gift</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: Arial, "Noto Sans Bengali", sans-serif;
+    }
+
+    body {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #071952, #088395, #35A29F);
+        color: #fff;
+        padding: 20px;
+    }
+
+    .container {
+        max-width: 1100px;
+        margin: auto;
+    }
+
+    .header {
+        text-align: center;
+        background: rgba(255,255,255,0.12);
+        backdrop-filter: blur(10px);
+        padding: 25px 15px;
+        border-radius: 20px;
+        margin-bottom: 25px;
+        border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .header h1 {
+        font-size: 34px;
+        color: #ffe600;
+        text-shadow: 2px 2px 5px #000;
+        margin-bottom: 8px;
+    }
+
+    .header h2 {
+        font-size: 22px;
+        margin-bottom: 5px;
+    }
+
+    .header p {
+        font-size: 15px;
+        opacity: .9;
+    }
+
+    .main-box {
+        background: rgba(255,255,255,0.95);
+        color: #222;
+        border-radius: 25px;
+        padding: 25px;
+        box-shadow: 0 15px 40px rgba(0,0,0,.3);
+    }
+
+    .title {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .title h2 {
+        color: #071952;
+        font-size: 28px;
+    }
+
+    .title p {
+        color: #666;
+        margin-top: 7px;
+    }
+
+    .offers {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .offer {
+        position: relative;
+        background: #f8f9fa;
+        border: 2px solid #ddd;
+        border-radius: 15px;
+        padding: 20px 20px 20px 65px;
+        min-height: 135px;
+        transition: .3s;
+    }
+
+    .offer:hover {
+        transform: translateY(-4px);
+        border-color: #088395;
+        box-shadow: 0 8px 20px rgba(0,0,0,.12);
+    }
+
+    .offer-number {
+        position: absolute;
+        left: 15px;
+        top: 18px;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: linear-gradient(135deg,#ff9800,#ff5722);
+        color: #fff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-weight: bold;
+        font-size: 18px;
+    }
+
+    .offer h3 {
+        color: #071952;
+        margin-bottom: 8px;
+        font-size: 18px;
+    }
+
+    .offer p {
+        line-height: 1.6;
+        font-size: 15px;
+    }
+
+    .action-area {
+        text-align: center;
+        padding: 30px 10px 10px;
+    }
+
+    .action-area h3 {
+        color: #071952;
+        font-size: 21px;
+        margin-bottom: 15px;
+    }
+
+    #playButton {
+        border: none;
+        outline: none;
+        cursor: pointer;
+        background: linear-gradient(135deg,#ff9800,#ff1744);
+        color: #fff;
+        font-size: 21px;
+        font-weight: bold;
+        padding: 17px 45px;
+        border-radius: 50px;
+        box-shadow: 0 8px 20px rgba(255,23,68,.35);
+        transition: .25s;
+    }
+
+    #playButton:hover {
+        transform: scale(1.05);
+    }
+
+    #playButton:disabled {
+        opacity: .6;
+        cursor: not-allowed;
+        transform: none;
+    }
+
+    .result {
+        display: none;
+        margin: 25px auto 5px;
+        max-width: 700px;
+        background: linear-gradient(135deg,#fff7b2,#fff);
+        border: 3px solid #ffc107;
+        border-radius: 20px;
+        padding: 25px;
+        text-align: center;
+        animation: pop .5s ease;
+    }
+
+    .result.show {
+        display: block;
+    }
+
+    .result .gift-icon {
+        font-size: 50px;
+        margin-bottom: 8px;
+    }
+
+    .result h2 {
+        color: #e65100;
+        margin-bottom: 10px;
+    }
+
+    .result p {
+        font-size: 18px;
+        line-height: 1.7;
+        color: #222;
+    }
+
+    .try-again {
+        margin-top: 15px;
+        border: 2px solid #071952;
+        background: #fff;
+        color: #071952;
+        padding: 10px 22px;
+        border-radius: 25px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    .footer {
+        text-align: center;
+        padding: 20px 10px 5px;
+        font-size: 14px;
+        opacity: .9;
+    }
+
+    .highlight {
+        animation: winner .7s infinite alternate;
+        border-color: #ff9800 !important;
+        background: #fff8dc !important;
+    }
+
+    @keyframes pop {
+        from {
+            opacity: 0;
+            transform: scale(.7);
+        }
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    @keyframes winner {
+        from {
+            transform: scale(1);
+        }
+        to {
+            transform: scale(1.03);
+        }
+    }
+
+    @media(max-width:700px) {
+        body {
+            padding: 10px;
+        }
+
+        .header h1 {
+            font-size: 25px;
+        }
+
+        .header h2 {
+            font-size: 18px;
+        }
+
+        .main-box {
+            padding: 15px;
+        }
+
+        .offers {
+            grid-template-columns: 1fr;
+        }
+
+        .offer {
+            min-height: auto;
+        }
+
+        #playButton {
+            width: 100%;
+            font-size: 19px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>CSC DIGITAL CYBER CAFE</h1>
+        <h2>🎁 LUCKY GIFT OFFER 🎁</h2>
+        <p>Press Any Option & Get Your Special Customer Offer</p>
+    </div>
+
+    <div class="main-box">
+
+        <div class="title">
+            <h2>আপনার জন্য বিশেষ উপহার</h2>
+            <p>নিচের যেকোনো একটি অপশন নির্বাচন করুন</p>
+        </div>
+
+        <div class="offers" id="offers">
+
+            <div class="offer" data-id="1">
+                <div class="offer-number">1</div>
+                <h3>📄 Xerox Special Offer</h3>
+                <p>
+                    আপনি যদি আমাদের থেকে <b>10 কপি জেরক্স</b> করেন,
+                    তাহলে এর সাথে আপনাকে <b>2 টি জেরক্স ফ্রিতে</b>
+                    করে দেওয়া হবে।
+                </p>
+            </div>
+
+            <div class="offer" data-id="2">
+                <div class="offer-number">2</div>
+                <h3>💻 Online Form Fill-Up</h3>
+                <p>
+                    আপনি যদি <b>অনলাইন যেকোনো ধরণের ফর্ম ফিলাপ</b> করেন,
+                    তাহলে আপনাকে <b>50% ডিসকাউন্ট</b> দেওয়া হবে।
+                </p>
+            </div>
+
+            <div class="offer" data-id="3">
+                <div class="offer-number">3</div>
+                <h3>🖨️ Free Xerox Offer</h3>
+                <p>
+                    আপনি যদি <b>অনলাইন যেকোনো ধরণের ফর্ম ফিলাপ</b> করেন,
+                    তাহলে আপনি <b>10 কপি জেরক্স ফ্রিতে</b> করে নিতে পারবেন।
+                </p>
+            </div>
+
+            <div class="offer" data-id="4">
+                <div class="offer-number">4</div>
+                <h3>📸 Passport Photo Offer</h3>
+                <p>
+                    আপনি যদি <b>পাসপোর্ট সাইজ ফটো</b> বের করেন,
+                    তাহলে আপনাকে <b>4 কপি ফটোর সাথে 2 কপি ফটো ফ্রিতে</b>
+                    দেওয়া হবে।
+                </p>
+            </div>
+
+            <div class="offer" data-id="5">
+                <div class="offer-number">5</div>
+                <h3>📷 6 Copy Photo Offer</h3>
+                <p>
+                    আপনি যদি <b>6 কপি পাসপোর্ট সাইজ ফটো</b> বের করেন,
+                    তাহলে আপনার থেকে <b>4 কপি ফটোর দাম</b> নেওয়া হবে।
+                </p>
+            </div>
+
+            <div class="offer" data-id="6">
+                <div class="offer-number">6</div>
+                <h3>🪪 Passport + Stamp Photo</h3>
+                <p>
+                    আপনি যদি <b>পাসপোর্ট আর স্ট্যাম্প সাইজ মিলিয়ে 6 কপি
+                    ফটো</b> বের করেন, তাহলে এর সাথে আপনাকে
+                    <b>2 কপি ফটো ফ্রিতে</b> দেওয়া হবে।
+                </p>
+            </div>
+
+        </div>
+
+        <div class="action-area">
+
+            <h3>🎯 আপনার Lucky Offer নির্বাচন করুন</h3>
+
+            <button id="playButton" onclick="startLuckyDraw()">
+                🎁 PRESS ANY OPTION
+            </button>
+
+            <div class="result" id="result">
+                <div class="gift-icon">🎉🎁</div>
+                <h2>অভিনন্দন!</h2>
+                <p id="resultText"></p>
+
+                <button class="try-again" onclick="resetDraw()">
+                    🔄 Try Again
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="footer">
+        © 2026 CSC DIGITAL CYBER CAFE | Customer Lucky Gift Offer
+    </div>
+
+</div>
+
+<script>
+
+const offerTexts = {
+    1: "আপনি আমাদের থেকে 10 কপি জেরক্স করলে 2 টি জেরক্স ফ্রিতে পাবেন।",
+    2: "অনলাইন যেকোনো ধরণের ফর্ম ফিলাপ করলে 50% ডিসকাউন্ট পাবেন।",
+    3: "অনলাইন যেকোনো ধরণের ফর্ম ফিলাপ করলে 10 কপি জেরক্স ফ্রিতে করতে পারবেন।",
+    4: "পাসপোর্ট সাইজ ফটো বের করলে 4 কপির সাথে 2 কপি ফটো ফ্রিতে পাবেন।",
+    5: "6 কপি পাসপোর্ট সাইজ ফটো বের করলে শুধুমাত্র 4 কপি ফটোর দাম দিতে হবে।",
+    6: "পাসপোর্ট ও স্ট্যাম্প সাইজ মিলিয়ে 6 কপি ফটো বের করলে 2 কপি ফটো ফ্রিতে পাবেন।"
+};
+
+let isRunning = false;
+
+function startLuckyDraw() {
+
+    if (isRunning) return;
+
+    isRunning = true;
+
+    const button = document.getElementById("playButton");
+    const result = document.getElementById("result");
+    const resultText = document.getElementById("resultText");
+    const offers = document.querySelectorAll(".offer");
+
+    button.disabled = true;
+    result.classList.remove("show");
+
+    offers.forEach(item => {
+        item.classList.remove("highlight");
+    });
+
+    let current = 0;
+    let speed = 80;
+    let totalSteps = 35;
+    let step = 0;
+
+    const randomWinner = Math.floor(Math.random() * offers.length);
+
+    function animate() {
+
+        offers.forEach(item => {
+            item.classList.remove("highlight");
+        });
+
+        offers[current].classList.add("highlight");
+
+        current = (current + 1) % offers.length;
+        step++;
+
+        if (step < totalSteps) {
+
+            speed += 7;
+
+            setTimeout(animate, speed);
+
+        } else {
+
+            offers.forEach(item => {
+                item.classList.remove("highlight");
+            });
+
+            const winner = offers[randomWinner];
+
+            winner.classList.add("highlight");
+
+            const winnerId = winner.dataset.id;
+
+            resultText.innerHTML =
+                "<b>আপনার Lucky Gift Option:</b><br><br>" +
+                "🎁 " + offerTexts[winnerId];
+
+            result.classList.add("show");
+
+            winner.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+            isRunning = false;
+        }
+    }
+
+    animate();
+}
+
+function resetDraw() {
+
+    const offers = document.querySelectorAll(".offer");
+    const button = document.getElementById("playButton");
+    const result = document.getElementById("result");
+
+    offers.forEach(item => {
+        item.classList.remove("highlight");
+    });
+
+    result.classList.remove("show");
+
+    button.disabled = false;
+}
+
+</script>
+
+</body>
+</html>
